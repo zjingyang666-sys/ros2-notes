@@ -302,7 +302,70 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="ros2-notes">ros2-notes</h1>
+                                <h1 id="ros-2-核心篇工程学习总控台">《ROS 2 核心篇》工程学习总控台</h1>
+<h2 id="1-开发基线与参考入口">1. 开发基线与参考入口</h2>
+<ul>
+<li><strong>系统与版本</strong>：Ubuntu 24.04 LTS + ROS 2 Jazzy Jalisco（对应课程 Humble，差异项单独标注）</li>
+<li><strong>主力技术栈</strong>：C++ (<code>rclcpp</code>) 为主，Python (<code>rclpy</code>) 辅助 Launch 与脚本；构建工具 <code>colcon</code> + <code>ament_cmake</code></li>
+<li><strong>核心查阅文档</strong>：<ul>
+<li>ROS 2 官方文档：<a href="https://docs.ros.org/en/jazzy/" target="_blank">https://docs.ros.org/en/jazzy/</a></li>
+<li>功能包索引（ROS Index）：<a href="https://index.ros.org/" target="_blank">https://index.ros.org/</a></li>
+<li>坐标系与单位规范：REP-103 / REP-105</li>
+</ul>
+</li>
+</ul>
+<h2 id="2-核心章节与工程进阶映射表">2. 核心章节与工程进阶映射表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">章节</th>
+<th style="text-align:left">课程基础内容</th>
+<th style="text-align:left">真机工程必补深水区（自加项）</th>
+<th style="text-align:left">验收产出物（GitHub 打卡）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="text-align:left"><strong>Ch.1 环境与工作空间</strong></td>
+<td style="text-align:left">概念、VS Code 配置</td>
+<td style="text-align:left"><code>colcon</code> 增量编译、<code>ament_cmake</code> 规范、多机 <code>ROS_DOMAIN_ID</code> 隔离</td>
+<td style="text-align:left">标准化 C++ 功能包模板</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ch.2 通信机制核心</strong></td>
+<td style="text-align:left">Topic / Service / Action / Parameter</td>
+<td style="text-align:left">自定义 <code>.msg/.srv/.action</code> 接口包、参数动态回调校验</td>
+<td style="text-align:left">一套完整的 C++ 通信交互 Demo</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ch.3 通信底层与避坑</strong></td>
+<td style="text-align:left">零散实用知识点</td>
+<td style="text-align:left"><strong>QoS 策略矩阵、多线程 Executor 与回调组、Composable 零拷贝、Lifecycle 节点</strong></td>
+<td style="text-align:left">防死锁多线程服务调用 + QoS 排障笔记</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ch.4 Launch 与 rosbag2</strong></td>
+<td style="text-align:left">批量启动、数据录放</td>
+<td style="text-align:left">Python Launch + YAML 参数解耦、MCAP 录制、PlotJuggler/Foxglove 曲线分析</td>
+<td style="text-align:left">多节点一键启动包 + 离线回放脚本</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ch.5 坐标变换 TF2</strong></td>
+<td style="text-align:left">静态/动态广播与监听</td>
+<td style="text-align:left">REP-105 坐标树规范、时间戳同步、TF 延迟/外推报错排查</td>
+<td style="text-align:left">多传感器坐标树广播与坐标变换节点</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ch.6 可视化与建模</strong></td>
+<td style="text-align:left">RViz 2、URDF 建模</td>
+<td style="text-align:left"><strong>Xacro 模块化</strong>、准确配置 <code>inertial</code>/<code>collision</code>、为 Gazebo Sim 预留接口</td>
+<td style="text-align:left">可在 RViz 2 中联动关节的 Xacro 机器人模型</td>
+</tr>
+</tbody></table>
+<h2 id="3-全局踩坑与版本差异日志持续追加">3. 全局踩坑与版本差异日志（持续追加）</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Humble → Jazzy 差异</strong>：（记录学习中遇到的头文件、API、命令行变动）</li>
+<li><input disabled="" type="checkbox"> <strong>高频报错库</strong>：（记录报错信息 → 根因 → 最小复现与解法）</li>
+</ul>
 
                                 
                                 </section>
@@ -340,7 +403,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"课程简介","level":"1.1","depth":1,"next":{"title":"第1章 ROS 2 概述与环境搭建","level":"1.2","depth":1,"path":"chapter1/README.md","ref":"chapter1/README.md","articles":[{"title":"1.1 ROS 2 简介","level":"1.2.1","depth":2,"path":"chapter1/1.1-intro.md","ref":"chapter1/1.1-intro.md","articles":[]},{"title":"1.2 ROS 2 安装","level":"1.2.2","depth":2,"path":"chapter1/1.2-install.md","ref":"chapter1/1.2-install.md","articles":[]},{"title":"1.3 ROS 2 快速体验","level":"1.2.3","depth":2,"path":"chapter1/1.3-quickstart.md","ref":"chapter1/1.3-quickstart.md","articles":[]},{"title":"1.4 ROS 2 集成开发环境搭建","level":"1.2.4","depth":2,"path":"chapter1/1.4-vscode.md","ref":"chapter1/1.4-vscode.md","articles":[]},{"title":"1.5 ROS 2 体系框架","level":"1.2.5","depth":2,"path":"chapter1/1.5-architecture.md","ref":"chapter1/1.5-architecture.md","articles":[]},{"title":"1.6 本章小结","level":"1.2.6","depth":2,"path":"chapter1/1.6-summary.md","ref":"chapter1/1.6-summary.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Alex","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ROS 2 核心篇工程笔记","language":"zh-hans","gitbook":"*","description":"Ubuntu 24.04 + ROS 2 Jazzy 学习与避坑笔记"},"file":{"path":"README.md","mtime":"2026-12-24T08:29:35.653Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-24T08:31:55.428Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"课程简介","level":"1.1","depth":1,"next":{"title":"第1章 ROS 2 概述与环境搭建","level":"1.2","depth":1,"path":"chapter1/README.md","ref":"chapter1/README.md","articles":[{"title":"1.1 ROS 2 简介","level":"1.2.1","depth":2,"path":"chapter1/1.1-intro.md","ref":"chapter1/1.1-intro.md","articles":[]},{"title":"1.2 ROS 2 安装","level":"1.2.2","depth":2,"path":"chapter1/1.2-install.md","ref":"chapter1/1.2-install.md","articles":[]},{"title":"1.3 ROS 2 快速体验","level":"1.2.3","depth":2,"path":"chapter1/1.3-quickstart.md","ref":"chapter1/1.3-quickstart.md","articles":[]},{"title":"1.4 ROS 2 集成开发环境搭建","level":"1.2.4","depth":2,"path":"chapter1/1.4-vscode.md","ref":"chapter1/1.4-vscode.md","articles":[]},{"title":"1.5 ROS 2 体系框架","level":"1.2.5","depth":2,"path":"chapter1/1.5-architecture.md","ref":"chapter1/1.5-architecture.md","articles":[]},{"title":"1.6 本章小结","level":"1.2.6","depth":2,"path":"chapter1/1.6-summary.md","ref":"chapter1/1.6-summary.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Alex","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ROS 2 核心篇工程笔记","language":"zh-hans","gitbook":"*","description":"Ubuntu 24.04 + ROS 2 Jazzy 学习与避坑笔记"},"file":{"path":"README.md","mtime":"2026-12-24T08:46:40.156Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-24T08:49:08.086Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         

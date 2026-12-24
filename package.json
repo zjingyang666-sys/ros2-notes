@@ -4,19 +4,21 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "honkit build ./ ./docs && touch docs/.nojekyll",
+    "serve": "honkit serve",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zjingyang48-sys/ros2-notes.git"
+    "url": "git+https://github.com/zjingyang666-sys/ros2-notes.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/zjingyang48-sys/ros2-notes/issues"
+    "url": "https://github.com/zjingyang666-sys/ros2-notes/issues"
   },
-  "homepage": "https://github.com/zjingyang48-sys/ros2-notes#readme",
+  "homepage": "https://github.com/zjingyang666-sys/ros2-notes#readme",
   "devDependencies": {
     "honkit": "^8.1.0"
   }
